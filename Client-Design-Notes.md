@@ -39,10 +39,8 @@ After received the contract address, the client generate local VRF keypair and a
 
 ## Local EVM
 
-- Sync contract state from on-chain contract when game started by enumerating storage slot.
-
-- Call EVM contract like a local object.
-- Restore local contract state by enumerating storage slots.
+- Sync contract state from on-chain contract when the game started by enumerating storage slot.
+- Call the local EVM contract like a local object.
 
 ## Chat Room Subscriber
 
@@ -57,8 +55,6 @@ Call external wallet to sign messages and transactions, and broadcast transactio
 Must:
 
 - The VRF private key
-- The partial seed number
+- The local random number
 
-Maybe:
-
-- The contract state, we can restore by replaying the messages stored by the relayer server.
+The other states should be restorable using on-chain state and the messages retained by the relayer.
