@@ -8,7 +8,7 @@ After received the contract address, the client generate local VRF keypair and a
 
 ### Happy Flow
 
-1. Keep polling the on-chain contract for condition `status() == WAIT_FOR_RANDOM_SEED`, then restore the local contract instance using the on-chain contract state, join the relayer room, and start subscribing messages.
+1. Keep polling the on-chain contract for condition `status() >= WAIT_FOR_RANDOM_SEED`, then restore the local contract instance using the on-chain contract state, join the relayer room, and start subscribing messages.
 
 2. When receiving a message from the relayer, feed it to the local contract's `process_message` method.
 
