@@ -16,17 +16,17 @@ After received the contract address, the client generate local VRF keypair and a
 
    1. When `status() == WAIT_FOR_RANDOM_SEED`:
 
-      1. Check if the user hasn't revealed the secret number, prepare the `REVEAL_SEED` message, and wait for the user to sign.
+      1. If `!hasRevealedSeed(myPlayerIndex())`, prepare the `REVEAL_SEED` message, and wait for the user to sign.
 
    2. When `status() == WAIT_FOR_BET`:
 
       1. If no checkpoint, notice the user sign a `checkpoint` and wait for the signatures of other players.
-      2. If the user hasn't put bet, notice the user to `PUT_BET` (make a choice and sign the message).
+      2. If `!hasPutBet(myPlayerIndex())`, notice the user to `PUT_BET` (make a choice and sign the message).
 
    3. When `status() == WAIT_FOR_OPEN_CARD`:
 
       1. If no checkpoint, notice the user sign a `checkpoint` and wait for the signatures of other players.
-      2. If the user hasn't revealed the VRF number, prepare the `OPEN_CARD` message and wait for the user to sign.
+      2. If `!hasRevealedVRF(myPlayerIndex())`, prepare the `OPEN_CARD` message and wait for the user to sign.
 
    4. When seeing the event `RoundFinish(cardsOpened)`, show the open card result to the user.
 
